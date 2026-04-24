@@ -1,3 +1,4 @@
+"use cleint";
 export default function Home() {
   return (
     <div>
