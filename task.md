@@ -1,9 +1,9 @@
-Task 1 : User Directory
+Task 1 : Blog by Author
 
-Goal : Display a list of users with profile information
+Goal : Group blog posts by author
 
-1. Fetch users form JSONPlaceholder API (users)
-2. Create a UserCard component showing name, email, phone , compnay name
-3. Add a loading spinner while fetching
-4. Handle Api errors with a friendly message
-5. Style with grid layout (responsive : 1 col mobile, 3 col desktop)
+1. Fetch users form JSONPlaceholder (/posts and /users)
+2. Group posts by userId using javascript reduce() or Map
+3. Display author name and section header
+4. Show each author's posts in a collapsible accordion
+5. Add post count bedge next to author name

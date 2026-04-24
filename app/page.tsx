@@ -1,7 +1,7 @@
 export default function Home() {
   return (
     <div>
-      <p className="text-2xl text-red-500"> This is shariar duke</p>
+      <p>this project is for blog by author page</p>
     </div>
   );
 }
