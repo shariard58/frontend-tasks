@@ -11,7 +11,7 @@ export default function Home() {
       setLoading(true);
       try {
         const response = await fetch(
-          "https://jsonplaceholder.typicode.com/user",
+          "https://jsonplaceholder.typicode.com/users",
           { signal: controller.signal },
         );
         const data = await response.json();
