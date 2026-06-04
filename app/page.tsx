@@ -217,8 +217,10 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="p-12">
-      <ProductList products={products} />
+    <div className="min-h-screen bg-gray-50 py-10 px-6">
+      <div className="max-w-6xl mx-auto">
+        <ProductList products={products} />
+      </div>
     </div>
   );
 }
