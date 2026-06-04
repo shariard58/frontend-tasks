@@ -10,6 +10,7 @@ export default function ProductList({
 }) {
   const [searchText, setSearchText] = useState("");
   const [category, setCategory] = useState("");
+  const [inStockOnly, setInStockOnly] = useState(false);
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
@@ -19,9 +20,11 @@ export default function ProductList({
 
       const matchCategory = category === "" || p.category == category;
 
-      return matchCategory && matchedSearch;
+      const isInStock = !inStockOnly || p.inStock;
+
+      return matchCategory && matchedSearch && isInStock;
     });
-  }, [products, searchText, category]);
+  }, [products, searchText, category, inStockOnly]);
 
   console.log("the category value is here is", category);
 
@@ -82,6 +85,18 @@ export default function ProductList({
           <option value="Furniture">Furniture</option>
         </select>
         {/* TODO: inStock checkbox এখানে যোগ করো */}
+        <label
+          htmlFor=""
+          className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"
+        >
+          <input
+            type="checkbox"
+            checked={inStockOnly}
+            onChange={(e) => setInStockOnly(e.target.checked)}
+            className="accent-blue-500"
+          />
+          In Stock Only
+        </label>
       </div>
 
       {/* Product grid */}
