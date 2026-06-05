@@ -11,34 +11,37 @@ export default function StepPersonalInfo({
   formData: FormDataType;
   setFormData: React.Dispatch<React.SetStateAction<FormDataType>>;
 }) {
-  console.log("the form data in personal info is ", formData);
   return (
-    <div className="flex flex-col gap-4">
-      <h2>Personal Information</h2>
+    <div className="flex flex-col gap-6">
+      {/* Header */}
+      <div className="text-center">
+        <h2 className="text-xl font-semibold text-gray-800">
+          Personal Information
+        </h2>
+        <p className="text-sm text-gray-500">
+          Please fill your basic information
+        </p>
+      </div>
+
       <form className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="name"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Name
-          </label>
+        {/* Name */}
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-medium text-gray-700">Name</label>
           <input
             type="text"
             name="name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 py-1.5 px-2"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm
+                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                       transition"
+            placeholder="Enter your name"
           />
         </div>
 
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="email"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Email
-          </label>
+        {/* Email */}
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-medium text-gray-700">Email</label>
           <input
             type="email"
             name="email"
@@ -46,15 +49,16 @@ export default function StepPersonalInfo({
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })
             }
-            className="w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 py-1.5 px-2"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm
+                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                       transition"
+            placeholder="Enter your email"
           />
         </div>
 
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="dateOfBirth"
-            className="block text-sm font-medium text-gray-700"
-          >
+        {/* Date of Birth */}
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-medium text-gray-700">
             Date of Birth
           </label>
           <input
@@ -64,16 +68,22 @@ export default function StepPersonalInfo({
             onChange={(e) =>
               setFormData({ ...formData, dateOfBirth: e.target.value })
             }
-            className="w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 py-1.5 px-2 cursor-pointer"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm
+                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                       transition cursor-pointer"
           />
         </div>
 
-        <div className="flex justify-end">
+        {/* Button */}
+        <div className="pt-2 flex justify-end">
           <button
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded min-w-20 cursor-pointer"
+            type="button"
             onClick={() => setCurrentStep(2)}
+            className="bg-blue-600 hover:bg-blue-700 active:scale-95
+                       text-white font-medium px-5 py-2 rounded-lg cursor-pointer
+                       transition"
           >
-            Next
+            Next →
           </button>
         </div>
       </form>
