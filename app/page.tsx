@@ -1,7 +1,9 @@
+import MultiStepFrom from "./components/MultiStepFrom";
+
 export default function HomePage() {
   return (
     <div className="flex justify-center items-center h-screen">
-      <p>This is shariar Duke</p>
+      <MultiStepFrom />
     </div>
   );
 }
