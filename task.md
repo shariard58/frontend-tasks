@@ -1,9 +1,9 @@
-Task 1 : Blog by Author
+Multi-Step Registration Form
+Goal: Wizard-style 3-step form with progress tracking.
+• Step 1: Personal Info — name, email, date of birth
+• Step 2: Account Setup — username, password, confirm password
+• Step 3: Preferences — newsletter, theme choice
+• Progress bar at the top showing current step
+• Validate each step before advancing; summary before submit
 
-Goal : Group blog posts by author
-
-1. Fetch users form JSONPlaceholder (/posts and /users)
-2. Group posts by userId using javascript reduce() or Map
-3. Display author name and section header
-4. Show each author's posts in a collapsible accordion
-5. Add post count bedge next to author name
+Skills: Multi-step state, per-step validation, progress UI
