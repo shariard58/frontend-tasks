@@ -30,7 +30,7 @@ export default function StepPersonalInfo({
           <input
             type="text"
             name="name"
-            value={formData.name}
+            value={formData?.name ?? ""}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm
                        focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
@@ -45,7 +45,7 @@ export default function StepPersonalInfo({
           <input
             type="email"
             name="email"
-            value={formData.email}
+            value={formData?.email ?? ""}
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })
             }
@@ -64,7 +64,7 @@ export default function StepPersonalInfo({
           <input
             type="date"
             name="dateOfBirth"
-            value={formData.dateOfBirth}
+            value={formData?.dateOfBirth ?? ""}
             onChange={(e) =>
               setFormData({ ...formData, dateOfBirth: e.target.value })
             }

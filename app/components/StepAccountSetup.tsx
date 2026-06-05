@@ -25,7 +25,7 @@ export default function StepAccountSetup({
           <input
             type="text"
             name="userName"
-            value={formData.userName}
+            value={formData?.userName ?? ""}
             onChange={(e) =>
               setFormData({ ...formData, userName: e.target.value })
             }
@@ -40,7 +40,7 @@ export default function StepAccountSetup({
           <input
             type="password"
             name="password"
-            value={formData.password}
+            value={formData?.password ?? ""}
             onChange={(e) =>
               setFormData({ ...formData, password: e.target.value })
             }
@@ -57,7 +57,7 @@ export default function StepAccountSetup({
           <input
             type="password"
             name="confirmPassword"
-            value={formData.confirmPassword}
+            value={formData?.confirmPassword ?? ""}
             onChange={(e) =>
               setFormData({ ...formData, confirmPassword: e.target.value })
             }
@@ -78,7 +78,7 @@ export default function StepAccountSetup({
 
           <button
             type="button"
-            onClick={() => setCurrentStep(2)}
+            onClick={() => setCurrentStep(3)}
             className="px-5 py-2 rounded-lg font-medium bg-blue-600 text-white hover:bg-blue-700 transition active:scale-95 cursor-pointer"
           >
             Next →
