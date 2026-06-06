@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 export default function StepPreferences({
   setCurrentStep,
   formData,
@@ -8,10 +9,21 @@ export default function StepPreferences({
   formData: FormDataType;
   setFormData: React.Dispatch<React.SetStateAction<FormDataType>>;
 }) {
+  const [errors, setErrors] = useState<
+    Partial<Pick<FormdataType, "newsletter" | "mode">>
+  >({});
   console.log(formData);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.newsletter) {
+      setErrors((prev) => ({ ...prev, newsletter: "You must subscribe" }));
+      return;
+    }
+    if (!formData.mode) {
+      setErrors((prev) => ({ ...prev, mode: "Please select a mode" }));
+      return;
+    }
+
     console.log("The data ready for submission is ", formData);
   };
   return (
@@ -31,13 +43,17 @@ export default function StepPreferences({
             <input
               type="checkbox"
               checked={formData.newsletter}
-              onChange={(e) =>
-                setFormData({ ...formData, newsletter: e.target.checked })
-              }
+              onChange={(e) => {
+                setFormData({ ...formData, newsletter: e.target.checked });
+                setErrors({ ...errors, newsletter: "" });
+              }}
               className="w-5 h-5"
             />
             Subscribe to newsletter
           </label>
+          {errors.newsletter && (
+            <p className="text-sm text-red-500">{errors.newsletter}</p>
+          )}
         </div>
 
         <div className="flex flex-col gap-1">
@@ -51,7 +67,10 @@ export default function StepPreferences({
                 type="radio"
                 name="mode"
                 checked={formData.mode === "light"}
-                onChange={() => setFormData({ ...formData, mode: "light" })}
+                onChange={() => {
+                  setFormData({ ...formData, mode: "light" });
+                  setErrors({ ...errors, mode: "" });
+                }}
                 className="w-5 h-5"
               />
               Light
@@ -69,6 +88,7 @@ export default function StepPreferences({
             </label>
           </div>
         </div>
+        {errors.mode && <p className="text-sm text-red-500">{errors.mode}</p>}
         <div className="pt-4 flex justify-between">
           <button
             type="button"
