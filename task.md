@@ -1,9 +1,8 @@
-Task 1 : Blog by Author
-
-Goal : Group blog posts by author
-
-1. Fetch users form JSONPlaceholder (/posts and /users)
-2. Group posts by userId using javascript reduce() or Map
-3. Display author name and section header
-4. Show each author's posts in a collapsible accordion
-5. Add post count bedge next to author name
+Dynamic Form Builder
+Goal: Let users add and remove form fields on the fly.
+• Start with one email input; Add Field button inserts new inputs
+• Each field has a remove (x) button
+• Max 5 fields; disable Add button when limit reached
+• Show field count: 3 / 5 fields
+• Collect all values into an array on submit
+Skills: Dynamic arrays in state, map with index, list manipulation
